@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsha & Hariprasad | Wedding Celebration</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- Background Wedding Music & Floating Toggle Button -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="assets/wedding-music.mp3" type="audio/mp3" />
+  </audio>
+
+  <button id="musicToggle" class="music-btn" type="button" aria-label="Play or pause background music">
+    <span id="musicIcon">🎵</span>
+    <span id="musicLabel">Play Music</span>
+  </button>
+
+  <!-- Decorative Floating Pastel Butterflies -->
+  <div class="butterfly-layer" aria-hidden="true">
+    <svg class="butterfly b1" viewBox="0 0 64 64"><path d="M32 32 C18 10, 2 14, 8 32 C2 46, 18 54, 32 36 C46 54, 62 46, 56 32 C62 14, 46 10, 32 32 Z" fill="currentColor"/></svg>
+    <svg class="butterfly b2" viewBox="0 0 64 64"><path d="M32 32 C18 10, 2 14, 8 32 C2 46, 18 54, 32 36 C46 54, 62 46, 56 32 C62 14, 46 10, 32 32 Z" fill="currentColor"/></svg>
+    <svg class="butterfly b3" viewBox="0 0 64 64"><path d="M32 32 C18 10, 2 14, 8 32 C2 46, 18 54, 32 36 C46 54, 62 46, 56 32 C62 14, 46 10, 32 32 Z" fill="currentColor"/></svg>
+  </div>
+
+  <!-- Minimal Sticky Navigation (collapses into a menu on small screens) -->
+  <header class="navbar">
+    <a href="#welcome" class="nav-brand">A &amp; H</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+    <nav class="nav-links" id="site-nav" aria-label="Main">
+      <a href="#welcome">Welcome</a>
+      <a href="#countdown">Countdown</a>
+      <a href="#venues">Venues</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- 1. WELCOME & SAVE THE DATE VIDEO SECTION -->
+  <section id="welcome" class="hero-section">
+    <div class="container hero-content">
+      <p class="eyebrow">Together With Their Families</p>
+      <h1 class="couple-names">Arsha <span>&amp;</span> Hariprasad</h1>
+      <p class="hero-dates">Wedding: 18 December 2026 &bull; Reception: 21 December 2026</p>
+      <p class="welcome-note">
+        We joyfully invite you to celebrate the beginning of our forever. Your love, blessings, and presence will make our special days truly unforgettable.
+      </p>
+
+      <!-- Three-Column Portrait Photo Strip on Home Page -->
+      <div class="hero-photo-strip">
+        <div class="hero-photo-card" onclick="openLightbox(this)">
+          <img src="assets/hero1.jpg" alt="Arsha and Hari portrait 1" />
+        </div>
+        <div class="hero-photo-card" onclick="openLightbox(this)">
+          <img src="assets/hero2.jpg" alt="Arsha and Hari portrait 2" />
+        </div>
+        <div class="hero-photo-card" onclick="openLightbox(this)">
+          <img src="assets/hero3.jpg" alt="Arsha and Hari portrait 3" />
+        </div>
+      </div>
+
+      <!-- Save the Date MP4 Video Container -->
+      <div class="video-wrapper">
+        <div class="video-header">
+          <span class="badge">Save The Date</span>
+        </div>
+        <!-- TO UPLOAD VIDEO LATER: Place 'save-the-date.mp4' inside your 'assets' folder.
+             The placeholder overlay below hides itself automatically once the video loads. -->
+        <div class="video-frame">
+          <video controls preload="metadata" poster="assets/video-poster.jpg" playsinline>
+            <source src="assets/save-the-date.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div class="video-placeholder-note" id="videoNotice">
+            <p><strong>Save the Date Video Coming Soon</strong></p>
+            <span>Drop <code>save-the-date.mp4</code> into the <code>assets/</code> folder to activate playback.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DUAL SIDE-BY-SIDE COUNTDOWN SECTION -->
+  <section id="countdown" class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Counting Every Moment</p>
+        <h2>Celebration Countdowns</h2>
+      </div>
+
+      <div class="dual-grid">
+        <!-- Timer 1: Wedding Ceremony (December 18, 2026) -->
+        <div class="card timer-card">
+          <span class="event-tag tag-rose">Event One</span>
+          <h3>Wedding Ceremony</h3>
+          <p class="event-meta">18 December 2026 &bull; 11:00 AM – 12:00 PM</p>
+          <div class="timer-boxes" id="wedding-timer">
+            <div class="time-unit"><span id="wed-days">00</span><small>Days</small></div>
+            <div class="time-unit"><span id="wed-hours">00</span><small>Hours</small></div>
+            <div class="time-unit"><span id="wed-mins">00</span><small>Mins</small></div>
+            <div class="time-unit"><span id="wed-secs">00</span><small>Secs</small></div>
+          </div>
+          <p class="timer-status" id="wed-status"></p>
+        </div>
+
+        <!-- Timer 2: Wedding Reception (December 21, 2026) -->
+        <div class="card timer-card">
+          <span class="event-tag tag-lavender">Event Two</span>
+          <h3>Wedding Reception</h3>
+          <p class="event-meta">21 December 2026 &bull; 4:30 PM – 8:30 PM</p>
+          <div class="timer-boxes" id="reception-timer">
+            <div class="time-unit"><span id="rec-days">00</span><small>Days</small></div>
+            <div class="time-unit"><span id="rec-hours">00</span><small>Hours</small></div>
+            <div class="time-unit"><span id="rec-mins">00</span><small>Mins</small></div>
+            <div class="time-unit"><span id="rec-secs">00</span><small>Secs</small></div>
+          </div>
+          <p class="timer-status" id="rec-status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TWO SEPARATE VENUES & LOCATIONS SECTION -->
+  <section id="venues" class="section section-alt">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Where To Join Us</p>
+        <h2>Venues &amp; Locations</h2>
+      </div>
+
+      <div class="dual-grid">
+        <!-- Venue 1: Wedding Ceremony -->
+        <div class="card venue-card">
+          <span class="event-tag tag-rose">Wedding Ceremony</span>
+          <h3>Indira Gandhi Municipal Town Hall</h3>
+          <p class="venue-address">Guruvayoor, Thrissur District, Kerala</p>
+          <p class="venue-time"><strong>Date:</strong> 18 December 2026<br /><strong>Muhurtham:</strong> Between 11:00 AM and 12:00 PM</p>
+          <div class="map-container">
+            <iframe title="Map of Indira Gandhi Municipal Town Hall, Guruvayoor" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3921.808953138452!2d76.0430881740146!3d10.594105162532287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba7948c0d70e7c9%3A0xf66776026b35425d!2sTOWN%20HALL%20guruvayur!5e0!3m2!1sen!2sin!4v1796647327218!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <a
+            href="https://www.google.com/maps?ll=10.5941,76.045663&z=15&t=m&hl=en&gl=IN&mapclient=embed&cid=17755289808692134493"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary">
+            Open in Google Maps
+          </a>
+        </div>
+
+        <!-- Venue 2: Wedding Reception -->
+        <div class="card venue-card">
+          <span class="event-tag tag-lavender">Wedding Reception</span>
+          <h3>RDR Mini Hall</h3>
+          <p class="venue-address">Edapazhanji, Thiruvananthapuram, Kerala</p>
+          <p class="venue-time"><strong>Date:</strong> 21 December 2026<br /><strong>Time:</strong> 4:30 PM to 8:30 PM</p>
+          <div class="map-container">
+            <iframe title="Map of RDR Mini Hall, Edapazhanji" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3945.95596411767!2d76.96607587399062!3d8.503656796993136!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05ba4a6959e6c9%3A0xcb867b71b24e2b48!2sRDR%20Convention%20Centre!5e0!3m2!1sen!2sin!4v1796647419339!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <a
+            href="https://www.google.com/maps?ll=8.503652,76.968651&z=15&t=m&hl=en&gl=IN&mapclient=embed&cid=14665544964831587144"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline">
+            Open in Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PHOTO GALLERY & GUEST UPLOAD SECTION -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Captured Memories</p>
+        <h2>Our Gallery &amp; Guest Snapshots</h2>
+      </div>
+
+      <!-- Curated Couple Photo Grid (Replace src with your own photos in assets/) -->
+      <div class="photo-grid">
+        <div class="photo-item" onclick="openLightbox(this)">
+          <img src="assets/src1.jpg" alt="Arsha and Hariprasad photo 1" />
+        </div>
+        <div class="photo-item" onclick="openLightbox(this)">
+          <img src="assets/src2.jpeg" alt="Pastel floral bouquet placeholder 2" />
+        </div>
+        <div class="photo-item" onclick="openLightbox(this)">
+          <img src="assets/src3.jpeg" alt="Couple celebration placeholder 3" />
+        </div>
+        <div class="photo-item" onclick="openLightbox(this)">
+          <img src="assets/src4.jpg" alt="Pastel blooms placeholder 4" />
+        </div>
+      </div>
+
+      <!-- Guest Photo Upload Box -->
+      <div class="card upload-card">
+        <div class="upload-info">
+          <span class="event-tag tag-sage">Share Your Clicks</span>
+          <h3>Captured a Moment at the Reception or Wedding?</h3>
+          <p>
+            Help us see the celebration through your eyes! Upload photos and videos you click during the events directly to our shared album so everyone can enjoy them.
+          </p>
+          <a
+            href="https://photos.app.goo.gl/TmE8PLFydEbwer2v6"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary">
+            Upload &amp; View Guest Photos
+          </a>
+        </div>
+        <div class="qr-box">
+          <a href="https://photos.app.goo.gl/TmE8PLFydEbwer2v6" target="_blank" rel="noopener noreferrer" title="Scan or click to upload photos">
+            <img src="assets/qr-code.png" alt="Scan QR to upload wedding photos" class="qr-image" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CONTACT DETAILS SECTION -->
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Need Assistance?</p>
+        <h2>Contact &amp; Inquiries</h2>
+      </div>
+
+      <div class="dual-grid">
+        <!-- Contact Card 1: Bride's Family -->
+        <div class="card contact-card">
+          <span class="event-tag tag-rose">Bride's Side</span>
+          <h3>Arsha's Family</h3>
+          <p class="contact-name">Arya</p>
+          <p class="contact-phone">+91 7907161486</p>
+          <div class="contact-actions">
+            <a href="tel:+917907161486" class="btn btn-primary">Call Now</a>
+            <a
+              href="https://wa.me/917907161486"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline">
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Card 2: Groom's Family -->
+        <div class="card contact-card">
+          <span class="event-tag tag-lavender">Groom's Side</span>
+          <h3>Hariprasad's Family</h3>
+          <p class="contact-name">Sreedevi</p>
+          <p class="contact-phone">+91 9497560806</p>
+          <div class="contact-actions">
+            <a href="tel:+919497560806" class="btn btn-primary">Call Now</a>
+            <a
+              href="https://wa.me/919497560806"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline">
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal for Viewing Gallery Photos -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">&times;</button>
+    <img id="lightbox-img" alt="" />
+  </div>
+
+  <script>
+    // 1. Dual Countdowns (Indian Standard Time, +05:30)
+    const receptionDate = new Date("2026-12-21T16:30:00+05:30").getTime();
+    const weddingDate = new Date("2026-12-18T11:00:00+05:30").getTime();
+
+    function updateTimer(targetTime, prefix, completedMessage) {
+      const now = new Date().getTime();
+      const distance = targetTime - now;
+
+      const daysEl = document.getElementById(prefix + "-days");
+      const hoursEl = document.getElementById(prefix + "-hours");
+      const minsEl = document.getElementById(prefix + "-mins");
+      const secsEl = document.getElementById(prefix + "-secs");
+      const statusEl = document.getElementById(prefix + "-status");
+
+      if (!daysEl) return;
+
+      if (distance <= 0) {
+        daysEl.textContent = "00";
+        hoursEl.textContent = "00";
+        minsEl.textContent = "00";
+        secsEl.textContent = "00";
+        if (statusEl) statusEl.textContent = completedMessage;
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      daysEl.textContent = String(days).padStart(2, "0");
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minsEl.textContent = String(minutes).padStart(2, "0");
+      secsEl.textContent = String(seconds).padStart(2, "0");
+    }
+
+    function runCountdowns() {
+      updateTimer(receptionDate, "rec", "Reception Celebration Underway!");
+      updateTimer(weddingDate, "wed", "Happily Married!");
+    }
+
+    runCountdowns();
+    setInterval(runCountdowns, 1000);
+
+    // 2. Hide the video placeholder once assets/save-the-date.mp4 loads
+    const videoEl = document.querySelector(".video-frame video");
+    const videoNotice = document.getElementById("videoNotice");
+    if (videoEl && videoNotice) {
+      videoEl.addEventListener("loadeddata", () => {
+        videoNotice.style.display = "none";
+      });
+    }
+
+    // 3. Gallery Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+
+    function openLightbox(element) {
+      const img = element.querySelector("img");
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt || "";
+      lightbox.style.display = "flex";
+    }
+
+    function closeLightbox() {
+      lightbox.style.display = "none";
+    }
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target !== lightboxImg) closeLightbox();
+    });
+
+    // 4. Mobile Navigation Menu
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("site-nav");
+
+    function setMenu(open) {
+      navLinks.classList.toggle("is-open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+
+    navToggle.addEventListener("click", () => {
+      setMenu(!navLinks.classList.contains("is-open"));
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setMenu(false);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".navbar")) setMenu(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (navLinks.classList.contains("is-open")) {
+        setMenu(false);
+        navToggle.focus();
+      }
+      closeLightbox();
+    });
+
+    window.matchMedia("(min-width: 821px)").addEventListener("change", (event) => {
+      if (event.matches) setMenu(false);
+    });
+
+    // 5. Mild Background Music (20% volume) with a play/pause toggle
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicToggle");
+    const musicIcon = document.getElementById("musicIcon");
+    const musicLabel = document.getElementById("musicLabel");
+
+    if (bgMusic && musicBtn) {
+      bgMusic.volume = 0.2;
+
+      const updateMusicButton = () => {
+        const playing = !bgMusic.paused;
+        musicBtn.classList.toggle("playing", playing);
+        musicIcon.textContent = playing ? "⏸" : "🎵";
+        musicLabel.textContent = playing ? "Pause Music" : "Play Music";
+      };
+
+      bgMusic.addEventListener("play", updateMusicButton);
+      bgMusic.addEventListener("pause", updateMusicButton);
+
+      musicBtn.addEventListener("click", () => {
+        if (bgMusic.paused) {
+          bgMusic.play().catch(() => {});
+        } else {
+          bgMusic.pause();
+        }
+      });
+
+      // Start softly on the guest's first tap or key press (browsers block autoplay before that)
+      const startEvents = ["click", "touchend", "keydown"];
+      const stopAutoStart = () => {
+        startEvents.forEach((name) => document.removeEventListener(name, startMildMusic));
+      };
+      const startMildMusic = (event) => {
+        // A tap on the music button itself is handled by the toggle above
+        if (event && event.target.closest && event.target.closest("#musicToggle")) {
+          stopAutoStart();
+          return;
+        }
+        if (!bgMusic.paused) return stopAutoStart();
+        bgMusic.play().then(stopAutoStart).catch(() => {});
+      };
+      startEvents.forEach((name) => document.addEventListener(name, startMildMusic));
+      window.addEventListener("load", () => startMildMusic());
+    }
+  </script>
+</body>
+</html>
